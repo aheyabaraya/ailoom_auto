@@ -30,6 +30,10 @@ class CheckTests(unittest.TestCase):
         self.assertNotIn("GPL-3.0", check.ALLOWED_LICENSES)
         self.assertEqual(check.PIN.findall("openpyxl==3.1.5\n# note\n"), [("openpyxl", "3.1.5")])
 
+    def test_manifest_is_current(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/manifest.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
     def test_site_is_current(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout)

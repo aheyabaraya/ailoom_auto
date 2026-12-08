@@ -59,12 +59,16 @@ More examples: [`docs/WRITING.md`](docs/WRITING.md).
 - Knowledge about the repository: [`wiki/`](wiki/index.md) (glossary, public decisions about this repository, how-tos).
 - Files are in English. Only `posts/` may hold Korean (Threads).
 
-## 6. Versions and the overview page
+## 6. Versions and pages
 
-- Every change to a package raises its `version` in `catalog.json` (semver) and adds the same version as the top entry of its `CHANGELOG.md`. Example: `0.1.0` to `0.1.1` for a fix, `0.2.0` for a new option.
-- A repository release raises `VERSION`, adds the same version at the top of the root `CHANGELOG.md`, and is tagged `v<VERSION>`.
-- `docs/index.html` is the overview page for readers and reviewers. It is generated: run `python3 scripts/build_site.py` in the same PR as any change to the catalog, a package, or a graph. CI fails when it is stale.
+Prose in rules and skills cannot all be reviewed by eye, so every byte change is versioned, and CI checks it.
+
+- `manifest.csv` holds one row per unit: the repository (rules, docs, wiki, templates, scripts, tests, workflows) and each package. A row records a content hash and the unit's version.
+- After any change, run `python3 scripts/manifest.py --write`. It raises the patch version of each changed unit (in `catalog.json` for a package, `VERSION` for the repository) and adds a changelog entry with a TODO line. Replace the TODO with what changed. Raise the minor or major version by hand when the change is bigger. Example: a new option in `score-postings` goes from `0.1.0` to `0.2.0`.
+- CI fails when a unit changed and its version did not rise, when `manifest.csv` is stale, or when a changelog still says TODO.
+- Each package has its own page, `docs/packages/<domain>/<name>.html`, and `docs/index.html` links them. Run `python3 scripts/build_site.py` in the same PR; CI fails when a page is stale.
+- A repository release is tagged `v<VERSION>`.
 
 ## 7. Before a PR
 
-Run `python3 scripts/check.py`, `python3 scripts/build_site.py --check`, and `python3 -m unittest discover tests`. Changes go through PRs; nobody pushes to `main`.
+Run `python3 scripts/manifest.py --write`, `python3 scripts/build_site.py`, then `python3 scripts/check.py`, `python3 scripts/manifest.py --check`, and `python3 -m unittest discover tests`. Changes go through PRs; nobody pushes to `main`.
