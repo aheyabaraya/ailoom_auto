@@ -1,6 +1,6 @@
 # Decisions
 
-Public decisions about this repository's layout and rules only. One file per decision: `NNNN-short-title.md` with the date, the decision in one sentence, and why. Team decisions are not recorded here.
+Public decisions about this repository's layout and rules only. One file per decision: `NNNN-short-title.md` with the date, the decision in one sentence, and why.
 
 | No. | Date | Decision |
 | --- | --- | --- |

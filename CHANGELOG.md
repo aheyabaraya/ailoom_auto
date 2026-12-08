@@ -2,6 +2,10 @@
 
 Repository releases, newest first. Package versions are in `catalog.json` and each package's `CHANGELOG.md`.
 
+## 0.2.1 (2026-12-08)
+
+- Removed one sentence each from AGENTS.md, scripts/manifest.py, and wiki/decisions/README.md.
+
 ## 0.2.0 (2026-12-08)
 
 - One generated page per package (docs/packages/<domain>/<name>.html) with toggles for about, inputs and outputs, graph nodes, dependencies, files, changelog, and manifest row; the index links them.

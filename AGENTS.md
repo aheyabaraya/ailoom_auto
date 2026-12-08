@@ -1,6 +1,6 @@
 # ailoom_auto: rules
 
-This repository is public. It holds finished outputs only: agent skills and runnable automations, and the posts that announce them. Planning, decisions about the team, and work tracking live in the team's private repository, never here.
+This repository is public. It holds finished outputs only: agent skills and runnable automations, and the posts that announce them.
 
 ## 1. Never include
 
