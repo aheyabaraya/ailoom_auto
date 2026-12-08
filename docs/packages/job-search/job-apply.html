@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>job-search/job-apply · ailoom_auto</title><style>:root{--bg:#fafaf8;--fg:#1d1d1b;--muted:#6b6b66;--line:#e2e1dc;--card:#fff;--accent:#3b6fd8;--ok:#1d9e75}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--muted:#9c9b95;--line:#2e2e2b;--card:#1f1f1d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:24px 0 8px}
+.meta{color:var(--muted);font-size:13px}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0;overflow-x:auto}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--card)}summary{cursor:pointer;padding:10px 12px}
+.body{padding:0 12px 12px}table{border-collapse:collapse;font-size:13px;margin:8px 0}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;border:1px solid var(--line);color:var(--muted)}.tag.released{color:var(--ok);border-color:var(--ok)}
+.files,pre.log{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);white-space:pre-wrap}a{color:var(--accent)}
+.card{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card);text-decoration:none;color:var(--fg)}</style></head><body><main><p class="meta"><a href="../../index.html">All packages</a></p><h1>Collect, review, score, and queue Korean job postings for applying</h1><p>Collect Korean job postings from four sites, re-read each posting body, score it, and build an apply queue that a person submits in the browser.</p><details open><summary><b>About</b> </summary><div class="body"><table><tr><th>Kind</th><td>automation</td></tr><tr><th>Domain</th><td>job-search</td></tr><tr><th>Status</th><td>draft</td></tr><tr><th>Version</th><td>0.1.0</td></tr><tr><th>Released</th><td>not yet</td></tr><tr><th>Runs on</th><td>cli, claude-code, codex</td></tr></table></div></details><details><summary><b>Inputs and outputs</b> </summary><div class="body"><table><tr><th>Inputs</th><td>config.json</td></tr><tr><th>Outputs</th><td>jobs.json, queue.csv, big-company.csv, service-track.csv, checklist.md, applied.csv</td></tr></table></div></details><details><summary><b>Dependencies and licenses</b> </summary><div class="body"><p>Standard library only.</p></div></details><details><summary><b>Files</b> </summary><div class="body"><ul class="files"><li>CHANGELOG.md</li><li>README.md</li><li>config.example.json</li><li>examples/config.json</li><li>examples/expected/big-company.csv</li><li>examples/expected/checklist.md</li><li>examples/expected/jobs.json</li><li>examples/expected/queue.csv</li><li>examples/expected/service-track.csv</li><li>examples/input/runs/2026-12-08/reviewed.jsonl</li><li>job_apply.py</li><li>tests/test_job_apply.py</li></ul></div></details><details><summary><b>Changelog</b> </summary><div class="body"><pre class="log"># Changelog
+
+## 0.1.0
+
+- First version: collect from four sites, dedupe, body review, score, three-file queue, checklist, attachment gate, record.
+</pre></div></details><details><summary><b>Manifest</b> </summary><div class="body"><table><tr><th>Version</th><td>0.1.0</td></tr><tr><th>Files hashed</th><td>11</td></tr><tr><th>Content hash</th><td class="files">be19041f559c588aaf544d441b22a1f0867b2b499fe2a29e4f2226a67750ff27</td></tr></table></div></details></main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>if (window.mermaid) mermaid.initialize({startOnLoad: true, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default'});</script>
+</body></html>

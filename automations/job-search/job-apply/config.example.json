@@ -1,0 +1,316 @@
+{
+  "_readme": "Edit the values, keep the keys. Regex fields use | between words and ignore case. Paths are relative to this file. Korean text is written as \\u escapes because the postings are Korean.",
+  "paths": {
+    "data": "job-data"
+  },
+  "sites_order": [
+    "wanted",
+    "jobkorea",
+    "saramin",
+    "linkareer"
+  ],
+  "http": {
+    "detail_delay_ms": 1200,
+    "rate_limit_wait_ms": 180000
+  },
+  "sites": {
+    "wanted": {
+      "enabled": true,
+      "queries": [
+        "AI \uc790\ub3d9\ud654",
+        "AX",
+        "\uc11c\ube44\uc2a4 \uae30\ud68d",
+        "\uc8fc\ub2c8\uc5b4 PM"
+      ],
+      "search_pages": 2,
+      "delay_ms": 600
+    },
+    "jobkorea": {
+      "enabled": true,
+      "career_types": [
+        "1",
+        "4"
+      ],
+      "queries": [
+        "AI \uc790\ub3d9\ud654",
+        "AX",
+        "\uc11c\ube44\uc2a4\uae30\ud68d"
+      ],
+      "search_pages": 2,
+      "delay_ms": 900
+    },
+    "saramin": {
+      "enabled": true,
+      "exp_cd": "1",
+      "card_career_exclude": "\uacbd\ub825\\s*\\d+\ub144|\\d+\\s*~\\s*\\d+\ub144",
+      "queries": [
+        "AI \uc790\ub3d9\ud654",
+        "AX"
+      ],
+      "search_pages": 2,
+      "delay_ms": 1200
+    },
+    "linkareer": {
+      "enabled": true,
+      "queries": [
+        "AI \uc790\ub3d9\ud654",
+        "AX"
+      ],
+      "search_pages": 2,
+      "delay_ms": 1000
+    }
+  },
+  "roles": {
+    "rules": [
+      {
+        "match": "\uac1c\ubc1c\uc790|\uc5d4\uc9c0\ub2c8\uc5b4|Engineer|Developer|\ub514\uc790\uc774\ub108|Designer",
+        "unless": "\uae30\ud68d|PM\\b|PO\\b|\ub9e4\ub2c8\uc800|Manager|AX|\ube4c\ub354|Builder",
+        "exclude": "engineering or design title"
+      },
+      {
+        "match": "AX|\uc5c5\ubb34 ?\ud601\uc2e0|\uc790\ub3d9\ud654|RPA|AI ?\ub3c4\uc785|AI ?\uc804\ud658|\uc5d0\uc774\uc804\ud2b8|Agent|n8n|\ub178\ucf54\ub4dc|\ubc14\uc774\ube0c ?\ucf54\ub529|LLM",
+        "track": "build"
+      },
+      {
+        "match": "\uc601\uc5c5|\uc138\uc77c\uc988|Sales|\ub9c8\ucf00\ud130|\ub9c8\ucf00\ud305|\ud68c\uacc4|\uc7ac\ubb34|\uc778\uc0ac|\uac15\uc0ac",
+        "unless": "\uae30\ud68d|PM\\b|PO\\b|\ud504\ub85c\ub355\ud2b8|Product",
+        "exclude": "outside the target roles"
+      },
+      {
+        "match": "\uae30\ud68d|\\bPM\\b|\\bPO\\b|\ud504\ub85c\ub355\ud2b8|Product|\uc6b4\uc601|\ucee8\uc124",
+        "track": "service"
+      }
+    ]
+  },
+  "review": {
+    "tracks": [
+      "build",
+      "service"
+    ]
+  },
+  "tracks_by_body": {
+    "ax_track": "build",
+    "service_track": "service",
+    "ax_like_tracks": [
+      "build"
+    ],
+    "build_duties": "(\uc790\ub3d9\ud654|\uc5d0\uc774\uc804\ud2b8|Agent|\uc6cc\ud06c\ud50c\ub85c\uc6b0|\ucc57\ubd07|RPA|n8n|\uc0ac\ub0b4 ?AI|AI ?\ub3c4\uad6c|LLM|\ub178\ucf54\ub4dc|\ud30c\uc774\ud504\ub77c\uc778).{0,25}(\uad6c\ucd95|\uac1c\ubc1c|\ub9cc\ub4e4|\uc81c\uc791|\uc124\uacc4|\uad6c\ud604|\ub3c4\uc785|\uace0\ub3c4\ud654)|(\uad6c\ucd95|\uac1c\ubc1c|\uad6c\ud604|\uc81c\uc791|\ub9cc\ub4e4).{0,15}(\uc790\ub3d9\ud654|\uc5d0\uc774\uc804\ud2b8|Agent|\ucc57\ubd07|AI ?\ub3c4\uad6c|\uc6cc\ud06c\ud50c\ub85c\uc6b0)",
+    "min_build_lines": 1,
+    "min_build_lines_planning_title": 2,
+    "planning_title": "\uae30\ud68d|\\bPM\\b|\\bPO\\b|\uc0ac\uc5c5|\uc601\uc5c5|\ub9e4\ub2c8\uc800|Manager|\ucee8\uc124",
+    "planning_title_unless": "AX|\uc790\ub3d9\ud654|\uc5d0\uc774\uc804\ud2b8|Agent|\ube4c\ub354|Builder|RPA",
+    "service_portfolio": "\uae30\ub2a5 ?\uba85\uc138\uc11c|\uc640\uc774\uc5b4 ?\ud504\ub808\uc784[^.\\n]{0,15}(\ud544\uc218|\uc81c\ucd9c)|\ud3ec\ud2b8\ud3f4\ub9ac\uc624[^.\\n]{0,30}(\ubb38\uc81c ?\uc815\uc758|\uac00\uc124|\uac80\uc99d)",
+    "ax_body": "AX|\uc5c5\ubb34 ?\ud601\uc2e0|\uc790\ub3d9\ud654|RPA|AI ?\ub3c4\uc785|AI ?\uc804\ud658|\uc5d0\uc774\uc804\ud2b8|Agent|n8n|\ub178\ucf54\ub4dc|\ubc14\uc774\ube0c ?\ucf54\ub529|LLM"
+  },
+  "career": {
+    "max_min_years": 0,
+    "senior_body": "\ucc45\uc784\\s*~\\s*\uc218\uc11d|\uc218\uc11d\uae09|\ucc45\uc784\uae09"
+  },
+  "locations": {
+    "collect_exclude": "\ubd80\uc0b0|\ub300\uad6c|\uad11\uc8fc\uad11\uc5ed|\ub300\uc804|\uc6b8\uc0b0|\uc81c\uc8fc|\ud574\uc678",
+    "block": "",
+    "home": {
+      "name": "example point",
+      "lat": 37.5663,
+      "lng": 126.9779
+    },
+    "places": [
+      [
+        "\uac15\ub0a8",
+        37.5172,
+        127.0473
+      ],
+      [
+        "\ud310\uad50",
+        37.3947,
+        127.1112
+      ],
+      [
+        "\uc5ec\uc758\ub3c4",
+        37.5219,
+        126.9245
+      ],
+      [
+        "\uc131\uc218",
+        37.5445,
+        127.056
+      ],
+      [
+        "\ub9c8\ud3ec",
+        37.5663,
+        126.9019
+      ]
+    ],
+    "company_overrides": [
+      {
+        "company": "Example Corp",
+        "action": "allow",
+        "why": "example: allowed despite the location block"
+      }
+    ]
+  },
+  "company_tiers": {
+    "large_sales_won": 1000000000000.0,
+    "mid_sales_won": 100000000000.0,
+    "small_sales_won": 10000000000.0,
+    "mid_employees": 300,
+    "small_employees": 50
+  },
+  "evidence": {
+    "strong": "\uc694\uad6c\uc0ac\ud56d|\ubb38\uc11c\ud654|\uad6c\uc870\ud654|\uae30\ud68d\uc11c|\ud504\ub85c\uc138\uc2a4|\uc790\ub3d9\ud654|\uc5d0\uc774\uc804\ud2b8|\ud504\ub86c\ud504\ud2b8|\ud504\ub85c\ud1a0\ud0c0\uc785|\ubb38\uc81c ?\uc815\uc758",
+    "partial": "VOC|\ub9ac\uc11c\uce58|\uc9c0\ud45c|\ub370\uc774\ud130 \ubd84\uc11d|QA|\ud611\uc5c5|API",
+    "gap": "SQL|Python|Figma|\ucf54\ub529 ?\ud14c\uc2a4\ud2b8|\\d+\\s*\ub144\\s*\uc774\uc0c1",
+    "held": [
+      {
+        "match": "\uc5b4\ud559 ?\uc131\uc801",
+        "unless": "\ub2a5\ud1b5|\ube44\uc988\ub2c8\uc2a4",
+        "value": 0.5,
+        "why": "example: holds a language score"
+      }
+    ],
+    "default": 0.5
+  },
+  "scoring": {
+    "gate": {
+      "fail_title": [
+        {
+          "match": "\ud300\uc7a5|\uc2dc\ub2c8\uc5b4|Senior|\\bLead\\b|\ub9ac\ub4dc|Head",
+          "why": "senior or lead title"
+        }
+      ],
+      "conditional": [
+        {
+          "in": [
+            "process",
+            "required"
+          ],
+          "match": "\ucf54\ub529 ?\ud14c\uc2a4\ud2b8|\ub77c\uc774\ube0c ?\ucf54\ub529|\uae30\uc220 ?\uba74\uc811",
+          "why": "coding test"
+        },
+        {
+          "in": [
+            "required"
+          ],
+          "match": "Figma|\ud53c\uadf8\ub9c8",
+          "why": "Figma required"
+        }
+      ]
+    },
+    "criteria": {
+      "company": {
+        "large": 40,
+        "mid": 30,
+        "small": 20,
+        "micro": 8,
+        "unknown": 8
+      },
+      "pay": {
+        "unknown": 10,
+        "by_tier": {
+          "large": 20,
+          "mid": 16,
+          "small": 12,
+          "micro": 10,
+          "unknown": 10
+        }
+      },
+      "employment": {
+        "unknown": 12
+      },
+      "location": {
+        "bands": [
+          [
+            10,
+            10
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            20,
+            6
+          ],
+          [
+            30,
+            3
+          ]
+        ],
+        "unknown": 5
+      }
+    },
+    "fit": {
+      "role": {
+        "build": 20,
+        "service": 14,
+        "default": 8
+      },
+      "required": 25,
+      "duties": 25,
+      "preferred": 10,
+      "unread": 15,
+      "process": {
+        "default": 14,
+        "rules": [
+          {
+            "match": "\ucf54\ub529|\uae30\uc220 ?\uba74\uc811",
+            "points": 0
+          },
+          {
+            "match": "\uc778\uc801\uc131|\ud544\uae30",
+            "points": 10
+          },
+          {
+            "match": "\ud3ec\ud2b8\ud3f4\ub9ac\uc624|\uacfc\uc81c|\uc2e4\uae30",
+            "points": 20
+          }
+        ]
+      }
+    },
+    "classes": {
+      "fit": 70,
+      "criteria": 70,
+      "min_fit": 50
+    }
+  },
+  "dedupe": {
+    "title_similarity": 0.7
+  },
+  "queue": {
+    "file": "queue.csv",
+    "big_file": "big-company.csv",
+    "service_file": "service-track.csv",
+    "tracks": [
+      "build"
+    ],
+    "service_tracks": [
+      "service"
+    ],
+    "big_tiers": [
+      "large",
+      "mid"
+    ]
+  },
+  "apply": {
+    "attachments": {
+      "wanted": {
+        "resume_contains": "Default resume",
+        "files": [],
+        "links_contain": [],
+        "forbid": []
+      },
+      "jobkorea": {
+        "resume_contains": "Default resume",
+        "files": [
+          "portfolio.pptx"
+        ],
+        "links_contain": [
+          "portfolio.example.com"
+        ],
+        "forbid": [
+          "\\.pdf$"
+        ]
+      }
+    }
+  }
+}

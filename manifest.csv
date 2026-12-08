@@ -1,2 +1,4 @@
 unit,kind,path,files,content_hash,version
-repository,repository,.,37,39131ded8204b72905e1f03c64399ed38c141ab67d5b34cfc76feb2332250c1f,0.2.1
+repository,repository,.,37,b32b071441245e83238efb5a72791be63ee14dc3aba1e329664edae45ceccb79,0.2.2
+job-search/apply-runbook,skill,skills/job-search/apply-runbook,4,aebc559ac8933e12db3c12b39f8544d5da80102006656fb45cbe1491e36f5aa4,0.1.0
+job-search/job-apply,automation,automations/job-search/job-apply,11,be19041f559c588aaf544d441b22a1f0867b2b499fe2a29e4f2226a67750ff27,0.1.0

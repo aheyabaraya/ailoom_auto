@@ -1,4 +1,52 @@
 {
   "schema": "ailoom_auto.catalog.v1",
-  "packages": []
+  "packages": [
+    {
+      "id": "job-search/job-apply",
+      "kind": "automation",
+      "title": "Collect, review, score, and queue Korean job postings for applying",
+      "status": "draft",
+      "version": "0.1.0",
+      "hosts": [
+        "cli",
+        "claude-code",
+        "codex"
+      ],
+      "inputs": [
+        "config.json"
+      ],
+      "outputs": [
+        "jobs.json",
+        "queue.csv",
+        "big-company.csv",
+        "service-track.csv",
+        "checklist.md",
+        "applied.csv"
+      ],
+      "dependencies": [],
+      "released": null,
+      "posts": []
+    },
+    {
+      "id": "job-search/apply-runbook",
+      "kind": "skill",
+      "title": "Apply to a job-apply queue in a browser with approval",
+      "status": "draft",
+      "version": "0.1.0",
+      "hosts": [
+        "claude-code",
+        "codex"
+      ],
+      "inputs": [
+        "config.json",
+        "checklist.md"
+      ],
+      "outputs": [
+        "applied.csv"
+      ],
+      "dependencies": [],
+      "released": null,
+      "posts": []
+    }
+  ]
 }
