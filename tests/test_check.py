@@ -21,6 +21,10 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(check.EMAIL.search("write to someone" + "@" + "mail.test.io"))
         self.assertFalse(check.EMAIL.search("write to someone" + "@" + "example.com"))
 
+    def test_local_paths_are_caught(self):
+        self.assertTrue(check.LOCAL_PATH.search("saved in /" + "Users/someone/work"))
+        self.assertFalse(check.LOCAL_PATH.search("saved in automations/job-search"))
+
     def test_template_automation_runs(self):
         spec2 = importlib.util.spec_from_file_location("t", ROOT / "templates/automation/automation_name.py")
         mod = importlib.util.module_from_spec(spec2)

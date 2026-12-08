@@ -13,7 +13,8 @@ ailoom_auto/
   templates/skill/          copy to start a skill
   templates/automation/     copy to start an automation
   posts/<YYYY>/<MM-DD>-<id>.md  release posts for X and Threads
-  docs/                     these rules, the release flow, privacy rules
+  docs/                     these tree rules and writing examples
+  wiki/                     glossary, public decisions about this repository, how-tos
   scripts/check.py          the repository check
   tests/                    tests for scripts/ and shared/
 ```
@@ -57,7 +58,34 @@ ailoom_auto/
 
 ## Release
 
-1. The package passes the check and its tests.
-2. Bump `version`, set `status: released` and `released: <date>` in `catalog.json`, write the changelog line.
-3. Add `posts/<YYYY>/<MM-DD>-<name>.md` with the X text (English) and the Threads text (Korean), each with the package link.
-4. Merge, then post. Add the post URLs to the catalog entry's `posts` in a follow-up PR.
+See [`wiki/how-to/release.md`](../wiki/how-to/release.md).
+
+## Graph automation (multi-step agent flows)
+
+Use this layout only when a job has several model steps and at least one step is judged before the next starts. A single-step job stays a plain automation.
+
+```text
+automations/<domain>/<name>/
+  graph/graph.json        entry node, node order, routes        (source, hand-edited)
+  graph/nodes.yaml        one entry per node                    (source, hand-edited)
+  graph/edges.yaml        where each judgment sends work        (source, hand-edited)
+  nodes/<node>/context/   the model context of one node, one file per role
+  schemas/<node>.schema.json  the output of one node
+  checks.py               one check per node output
+  run.py                  reads the three graph files and runs them
+  docs/graph.md           the generated diagram and the node table
+  tests/
+```
+
+| Rule | Example |
+| --- | --- |
+| The three graph files are the only source of the graph; code reads them and never repeats the node order | `run.py` builds the flow from `nodes.yaml` and `edges.yaml` |
+| A node entry names its handler, whether it calls a model, whether it is judged, its context files, and its output schema, each file pinned by sha256 | `{node_id: draft, model: true, judged: true, context: [nodes/draft/context/worker.md], schema: schemas/draft.schema.json}` |
+| A node's context holds only what that node needs, with one file per role (`shared.md`, `worker.md`, `judge.md`) | the judge of `draft` reads `judge.md`, not `worker.md` |
+| A node reads earlier outputs by path, at their latest revision; it never copies them | `outputs/outline.r2.json` |
+| A rework writes a new revision of the same output | `draft.r1.json`, then `draft.r2.json` |
+| A judgment has two edges only: accept (to the next node) and return (to the node it judged) | `draft_judgment: accept -> layout; return -> draft` |
+| Code, not the model, records which earlier output a node used, as its sha256 | `"outline_sha256": "…"` |
+| A change to the graph files, a context file, or a schema regenerates `docs/graph.md` in the same PR | the PR diff shows both |
+
+Keep it small: start with the fewest nodes that do the job. Add a node only when one step's output needs its own check.
