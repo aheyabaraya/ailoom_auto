@@ -13,7 +13,8 @@ ailoom_auto/
   templates/skill/          copy to start a skill
   templates/automation/     copy to start an automation
   posts/<YYYY>/<MM-DD>-<id>.md  release posts for X and Threads
-  docs/                     these tree rules, writing examples, and the generated overview page (index.html)
+  docs/                     these tree rules, writing examples, and the generated pages (index.html, packages/<domain>/<name>.html)
+  manifest.csv              content hash and version per unit (scripts/manifest.py)
   VERSION                   the repository version (semver)
   CHANGELOG.md              repository releases, newest first
   wiki/                     glossary, public decisions about this repository, how-tos
@@ -88,6 +89,6 @@ automations/<domain>/<name>/
 | A rework writes a new revision of the same output | `draft.r1.json`, then `draft.r2.json` |
 | A judgment has two edges only: accept (to the next node) and return (to the node it judged) | `{"from": "draft_judgment", "verdict": "accept", "to": "layout"}` |
 | Code, not the model, records which earlier output a node used, as its sha256 | `"outline_sha256": "…"` |
-| A change to the graph files, a context file, or a schema rebuilds `docs/index.html` in the same PR | the PR diff shows both |
+| A change to the graph files, a context file, or a schema rebuilds the package page in the same PR | the PR diff shows both |
 
 Keep it small: start with the fewest nodes that do the job. Add a node only when one step's output needs its own check.
