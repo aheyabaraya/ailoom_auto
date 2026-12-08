@@ -13,7 +13,8 @@ ailoom_auto/
   templates/skill/          copy to start a skill
   templates/automation/     copy to start an automation
   posts/<YYYY>/<MM-DD>-<id>.md  release posts for X and Threads
-  docs/                     these rules, the release flow, privacy rules
+  docs/                     these tree rules and writing examples
+  wiki/                     glossary, public decisions about this repository, how-tos
   scripts/check.py          the repository check
   tests/                    tests for scripts/ and shared/
 ```
@@ -57,7 +58,4 @@ ailoom_auto/
 
 ## Release
 
-1. The package passes the check and its tests.
-2. Bump `version`, set `status: released` and `released: <date>` in `catalog.json`, write the changelog line.
-3. Add `posts/<YYYY>/<MM-DD>-<name>.md` with the X text (English) and the Threads text (Korean), each with the package link.
-4. Merge, then post. Add the post URLs to the catalog entry's `posts` in a follow-up PR.
+See [`wiki/how-to/release.md`](../wiki/how-to/release.md).

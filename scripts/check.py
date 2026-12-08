@@ -20,6 +20,8 @@ MAX_BYTES = 1_000_000
 SECRET = re.compile(r"(ghp_|github_pat_|gho_|sk-[A-Za-z0-9]{16}|sk-ant-|AKIA[0-9A-Z]{12}|xox[abp]-|-----BEGIN [A-Z ]*PRIVATE|eyJ[A-Za-z0-9_-]{20}\.)")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!example\.(?:com|org)\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 HANGUL = re.compile("[" + "".join(f"{chr(a)}-{chr(b)}" for a, b in ((0x1100, 0x11FF), (0x3130, 0x318F), (0xAC00, 0xD7AF))) + "]")
+LOCAL_PATH = re.compile(r"(/Users/[A-Za-z0-9._-]+|/home/[a-z0-9._-]+/|[A-Za-z]:\\\\Users\\\\)")
+WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
 TEXT = {".md", ".py", ".json", ".yml", ".yaml", ".txt", ".csv", ".html", ".toml"}
 KOREAN_OK = ("posts/",)
 
@@ -36,12 +38,20 @@ def main():
 
     for rel in tracked:
         p = ROOT / rel
+        if pathlib.Path(rel).name.startswith(".env"):
+            err(f"{rel}: environment files never go in this repository")
         if p.stat().st_size > MAX_BYTES:
             err(f"{rel}: over 1 MB; keep large files out of the repository")
         if p.suffix in TEXT and rel != "scripts/check.py":  # the check holds the patterns themselves
             text = p.read_text(errors="ignore")
             if SECRET.search(text):
                 err(f"{rel}: looks like a secret value")
+            if LOCAL_PATH.search(text):
+                err(f"{rel}: local machine path {LOCAL_PATH.search(text).group(0)}: use a path relative to the repository")
+            if rel.startswith("wiki/") and p.suffix == ".md":
+                for link in WIKILINK.findall(text):
+                    if not (ROOT / "wiki" / f"{link}.md").exists():
+                        err(f"{rel}: wiki link [[{link}]] has no note")
             for m in EMAIL.finditer(text):
                 if rel != "LICENSE":
                     err(f"{rel}: email address {m.group(0)}: use example.com addresses in public files")

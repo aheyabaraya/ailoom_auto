@@ -1,36 +1,38 @@
 # ailoom_auto
 
-Open automations from the AIloom team: agent skills and runnable scripts for real work, such as laying out a slide deck, preparing job applications, and scoring job postings. Each one is small, documented, tested on synthetic data, and announced on X and Threads when it ships.
+Free, open automations for everyday work: AI agent skills and small scripts you can run yourself. Each one does one job, ships with a synthetic example and tests, and is announced on X and Threads when it is released.
+
+Example jobs: lay out a 10-slide deck, score 20 job postings against a profile, turn one article into a week of posts.
 
 ## What is here
 
-| Kind | Folder | What it is |
+| Kind | Folder | Use it by |
 | --- | --- | --- |
-| Skill | `skills/<domain>/<name>/` | Instructions an AI agent loads (`SKILL.md`), with a spec, examples, and evals |
-| Automation | `automations/<domain>/<name>/` | A script you run yourself, with a config example, sample input, and tests |
-| Shared code | `shared/ailoom_auto/` | Small helpers the scripts share (standard library only) |
-| Templates | `templates/` | Copy one to start a new skill or automation |
-| Posts | `posts/` | The X and Threads text for each release, with links back here |
+| Skill | `skills/<domain>/<name>/` | Copying the folder into your agent's skills folder (for example `.claude/skills/`) |
+| Automation | `automations/<domain>/<name>/` | Running the script its README shows |
+| Release post | `posts/<YYYY>/` | Reading what changed and why |
 
-The full list, with status and version, is in [`catalog.json`](catalog.json). Folder rules: [`docs/TREE.md`](docs/TREE.md).
+Every package, with its status and version, is in [`catalog.json`](catalog.json).
 
 ## Domains
 
-| Domain | For |
-| --- | --- |
-| `job-search` | Finding, scoring, and applying to job postings |
-| `presentation` | Slide and document layout |
-| `content` | Social posts, carousels, repurposing |
-| `engineering` | Agent workflows, verification, repository care |
+| Domain | For | Example |
+| --- | --- | --- |
+| `job-search` | Finding, scoring, and applying to job postings | Score 20 postings on fit, pay, and location |
+| `presentation` | Slide and document layout | Lay out a 10-slide deck from an outline |
+| `content` | Social posts and carousels | Turn one article into five posts |
+| `engineering` | Agent workflows and repository care | Check a repository before a release |
 
-## Use a skill
+## What is not here
 
-Copy its folder into your agent's skills folder (for example `.claude/skills/` or `.agents/skills/`), or point your agent at `SKILL.md`.
+No personal data, no keys, and no real company or applicant data. Settings name environment variables; you supply the values.
 
-## Run an automation
+## For contributors
 
-Each automation's `README.md` gives the command. Most are `python3 automations/<domain>/<name>/<name>.py --help`. Secrets come from environment variables named in `config.example.json`; nothing here stores keys.
+- Rules: [`AGENTS.md`](AGENTS.md) (privacy, writing, building small)
+- Layout: [`docs/TREE.md`](docs/TREE.md); writing examples: [`docs/WRITING.md`](docs/WRITING.md)
+- Wiki: [`wiki/index.md`](wiki/index.md); how to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). Third-party material keeps its own license, named in the package's `README.md`.
+MIT, see [`LICENSE`](LICENSE). Third-party material keeps its own license, named in the package README.
