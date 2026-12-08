@@ -2,6 +2,10 @@
 
 Repository releases, newest first. Package versions are in `catalog.json` and each package's `CHANGELOG.md`.
 
+## 0.2.2 (2026-12-09)
+
+- Glossary: build track, service track, gate, quadrant class, attachment gate (used by job-search/job-apply and job-search/apply-runbook).
+
 ## 0.2.1 (2026-12-08)
 
 - Removed one sentence each from AGENTS.md, scripts/manifest.py, and wiki/decisions/README.md.
