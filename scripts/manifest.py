@@ -13,7 +13,7 @@ Units: every package in catalog.json (version in catalog.json, log in the packag
 repository itself (version in VERSION, log in CHANGELOG.md), which covers the rules, docs, wiki, templates,
 scripts, tests, and workflows. Prose cannot all be reviewed by eye, so any byte change counts.
 Not hashed: changelogs, VERSION, catalog.json, manifest.csv, and the generated pages in docs/ (they follow
-from the units). Pattern taken from the team's seat manifest.
+from the units).
 """
 import csv
 import datetime as dt
