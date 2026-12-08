@@ -14,7 +14,11 @@ KINDS = {"skill": "skills", "automation": "automations"}
 STATUSES = {"draft", "released", "retired"}
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SKILL_FILES = ("SKILL.md", "SPEC.md", "CHANGELOG.md", "examples", "evals/README.md")
-AUTO_FILES = ("README.md", "examples", "tests")
+AUTO_FILES = ("README.md", "CHANGELOG.md", "examples", "tests")
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+TOP_VERSION = re.compile(r"^## (\d+\.\d+\.\d+)", re.M)
+ALLOWED_LICENSES = {"MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "ISC", "PSF-2.0"}
+PIN = re.compile(r"^([A-Za-z0-9_.-]+)==([^\s#]+)", re.M)
 SKILL_LINES = 200
 MAX_BYTES = 1_000_000
 SECRET = re.compile(r"(ghp_|github_pat_|gho_|sk-[A-Za-z0-9]{16}|sk-ant-|AKIA[0-9A-Z]{12}|xox[abp]-|-----BEGIN [A-Z ]*PRIVATE|eyJ[A-Za-z0-9_-]{20}\.)")
@@ -98,6 +102,25 @@ def main():
                 err(f"{folder.relative_to(ROOT)}/SKILL.md: over {SKILL_LINES} lines")
         if kind == "automation" and not list(folder.glob("*.py")):
             err(f"{folder.relative_to(ROOT)}: no script")
+        if not SEMVER.match(str(pkg.get("version", ""))):
+            err(f"catalog.json: {pid}: version must be semver like 0.1.0")
+        log = folder / "CHANGELOG.md"
+        if log.exists():
+            top = TOP_VERSION.search(log.read_text())
+            if not top or top.group(1) != pkg.get("version"):
+                err(f"{folder.relative_to(ROOT)}/CHANGELOG.md: top version must equal the catalog version {pkg.get('version')}")
+        deps = {d.get("name", "").lower(): d for d in pkg.get("dependencies", [])}
+        for d in deps.values():
+            if d.get("license") not in ALLOWED_LICENSES:
+                err(f"catalog.json: {pid}: dependency {d.get('name')} has license {d.get('license')!r}; allowed: {', '.join(sorted(ALLOWED_LICENSES))}")
+        req = folder / "requirements.txt"
+        if req.exists():
+            for name, ver in PIN.findall(req.read_text()):
+                d = deps.get(name.lower())
+                if not d:
+                    err(f"{folder.relative_to(ROOT)}/requirements.txt: {name} is not in the catalog's dependencies with its license")
+                elif d.get("version") != ver:
+                    err(f"{folder.relative_to(ROOT)}: {name} is pinned to {ver} but the catalog says {d.get('version')}")
 
     for base in KINDS.values():
         for domain in sorted((ROOT / base).iterdir()):
@@ -115,6 +138,13 @@ def main():
         text = post.read_text()
         if not text.startswith("---\n") or "## X" not in text or "## Threads" not in text:
             err(f"{post.relative_to(ROOT)}: needs front matter and both ## X and ## Threads sections")
+
+    version = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else ""
+    if not SEMVER.match(version):
+        err("VERSION: must hold one semver line like 0.1.0")
+    top = TOP_VERSION.search((ROOT / "CHANGELOG.md").read_text()) if (ROOT / "CHANGELOG.md").exists() else None
+    if not top or top.group(1) != version:
+        err(f"CHANGELOG.md: the top entry must be ## {version}")
 
     if errors:
         print("check failed:\n  " + "\n  ".join(errors))
