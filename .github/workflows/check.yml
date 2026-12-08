@@ -1,0 +1,24 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check.py
+      - run: python3 -m unittest discover tests
+      - name: Package tests
+        run: |
+          set -e
+          for d in automations/*/*/tests; do
+            [ -d "$d" ] || continue
+            python3 -m unittest discover "$d"
+          done
